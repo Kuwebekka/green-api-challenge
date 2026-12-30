@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "../node_modules/.cache/green-api-sdk",
+    "outDir": "../src/api/generated",
+    "declaration": true,
+    "noEmit": false,
+    "noEmitOnError": true,
+    "allowImportingTsExtensions": false,
+    "exactOptionalPropertyTypes": false
+  },
+  "include": ["../node_modules/.cache/green-api-sdk/**/*.ts"]
+}

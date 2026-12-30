@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      try {
+        document.documentElement.classList.toggle("dark", localStorage.getItem("theme") === "dark");
+      } catch {
+        /* Storage may be unavailable; keep the light theme. */
+      }
+    </script>
+    <title>GREEN-API — Консоль Telegram</title>
+  </head>
+  <body
+    class="bg-[#f3f6f5] text-slate-900 dark:bg-slate-950 dark:text-slate-100 dark:scheme-dark antialiased **:focus-visible:outline-2 **:focus-visible:outline-offset-2 **:focus-visible:outline-emerald-500"
+  >
+    <div id="app"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

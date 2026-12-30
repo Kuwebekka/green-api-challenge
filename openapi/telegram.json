@@ -1,0 +1,738 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GREEN-API Telegram",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/waInstance{idInstance}/getStateInstance/{apiTokenInstance}": {
+      "get": {
+        "summary": "Получить состояние инстанса",
+        "deprecated": false,
+        "description": "Документация [GetStateInstance](https://green-api.com/telegram/docs/api/account/GetStateInstance/)",
+        "tags": ["Аккаунт"],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "idInstance",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "apiTokenInstance",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "stateInstance": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["stateInstance"]
+                },
+                "example": {
+                  "stateInstance": "authorized"
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "operationId": "getStateInstance"
+      }
+    },
+    "/waInstance{idInstance}/checkAccount/{apiTokenInstance}": {
+      "post": {
+        "summary": "Проверить наличие Telegram",
+        "deprecated": false,
+        "description": "Документация [CheckAccount](https://green-api.com/telegram/docs/api/service/CheckAccount/)",
+        "tags": ["Сервисные методы"],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "idInstance",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "apiTokenInstance",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "phoneNumber": {
+                    "type": "integer"
+                  }
+                },
+                "required": ["phoneNumber"]
+              },
+              "example": {
+                "phoneNumber": 79876543210
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "exist": {
+                      "type": "boolean"
+                    },
+                    "chatId": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["exist", "chatId"]
+                },
+                "example": {
+                  "exist": true,
+                  "chatId": "1000000001"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer"
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["statusCode", "timestamp", "path", "message"]
+                },
+                "example": {
+                  "statusCode": 400,
+                  "timestamp": "2025-08-15T07:00:26.860Z",
+                  "path": "/waInstance4100000000/checkAccount/abcdef12345fghij67890klmno09876pqrstu54321vwxyz",
+                  "message": "Validation failed. Details: Wrong format. 'phoneNumber' must contain only digits"
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "operationId": "checkAccount"
+      }
+    },
+    "/waInstance{idInstance}/sendMessage/{apiTokenInstance}": {
+      "post": {
+        "summary": "Отправить текст в группу",
+        "deprecated": false,
+        "description": "Документация [SendMessage](https://green-api.com/telegram/docs/api/sending/SendMessage/)",
+        "tags": ["Отправка"],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "idInstance",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "apiTokenInstance",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "chatId": {
+                    "type": "string"
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "typingTime": {
+                    "type": "number",
+                    "maximum": 20000
+                  },
+                  "typingType": {
+                    "type": "string",
+                    "examples": [
+                      "text",
+                      "record_voice_note",
+                      "upload_voice_note",
+                      "record_video_note",
+                      "upload_video_note",
+                      "record_video",
+                      "upload_video",
+                      "upload_photo",
+                      "upload_document",
+                      "choose_sticker",
+                      "choose_location",
+                      "choose_contact"
+                    ]
+                  },
+                  "quotedMessageId": {
+                    "type": "string"
+                  }
+                },
+                "required": ["chatId", "message"]
+              },
+              "example": {
+                "chatId": "-10000000000000",
+                "message": "I use Green-API to send this message to you!",
+                "typingTime": 5000,
+                "typingType": "text",
+                "quotedMessageId": "1769666251000"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "idMessage": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["idMessage"]
+                },
+                "example": {
+                  "idMessage": "1769666251000"
+                }
+              }
+            },
+            "headers": {}
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer"
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["statusCode", "timestamp", "path", "message"]
+                },
+                "example": {
+                  "statusCode": 400,
+                  "timestamp": "2025-08-15T07:04:15.621Z",
+                  "path": "/waInstance4100000000/sendMessage/abcdef12345fghij67890klmno09876pqrstu54321vwxyz",
+                  "message": "Validation failed. Details: 'chatId' is not allowed to be empty"
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [],
+        "operationId": "sendMessage"
+      }
+    },
+    "/waInstance{idInstance}/receiveNotification/{apiTokenInstance}": {
+      "get": {
+        "summary": "Получить уведомление",
+        "deprecated": false,
+        "description": "Документация [ReceiveNotification](https://green-api.com/telegram/docs/api/receiving/technology-http-api/ReceiveNotification/)",
+        "tags": ["Получение/Получение уведомлений"],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "idInstance",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "apiTokenInstance",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "receiveTimeout",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 60,
+              "default": 5
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "receiptId": {
+                          "type": "integer"
+                        },
+                        "body": {
+                          "type": "object",
+                          "properties": {
+                            "typeWebhook": {
+                              "type": "string"
+                            },
+                            "instanceData": {
+                              "type": "object",
+                              "properties": {
+                                "idInstance": {
+                                  "type": "integer"
+                                },
+                                "wid": {
+                                  "type": "string"
+                                },
+                                "typeInstance": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": ["idInstance", "wid", "typeInstance"]
+                            },
+                            "timestamp": {
+                              "type": "integer"
+                            },
+                            "idMessage": {
+                              "type": "string"
+                            },
+                            "senderData": {
+                              "type": "object",
+                              "properties": {
+                                "chatId": {
+                                  "type": "string"
+                                },
+                                "sender": {
+                                  "type": "string"
+                                },
+                                "senderName": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": ["chatId", "sender", "senderName"]
+                            },
+                            "messageData": {
+                              "type": "object",
+                              "properties": {
+                                "typeMessage": {
+                                  "type": "string"
+                                },
+                                "textMessageData": {
+                                  "type": "object",
+                                  "properties": {
+                                    "textMessage": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": ["textMessage"]
+                                }
+                              },
+                              "required": ["typeMessage", "textMessageData"]
+                            }
+                          },
+                          "required": [
+                            "typeWebhook",
+                            "instanceData",
+                            "timestamp",
+                            "idMessage",
+                            "senderData",
+                            "messageData"
+                          ]
+                        }
+                      },
+                      "required": ["receiptId", "body"]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "example": {
+                  "receiptId": 1234567,
+                  "body": {
+                    "typeWebhook": "incomingMessageReceived",
+                    "instanceData": {
+                      "idInstance": 4100000000,
+                      "wid": "79876543210@c.us",
+                      "typeInstance": "tgm"
+                    },
+                    "timestamp": 1588091580,
+                    "idMessage": "1769666251000",
+                    "senderData": {
+                      "chatId": "100000123",
+                      "sender": "100000123",
+                      "senderName": "Green API"
+                    },
+                    "messageData": {
+                      "typeMessage": "textMessage",
+                      "textMessageData": {
+                        "textMessage": "Привет от Green-API!"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "operationId": "receiveNotification"
+      }
+    },
+    "/waInstance{idInstance}/deleteNotification/{apiTokenInstance}/{receiptId}": {
+      "delete": {
+        "summary": "Удалить уведомление",
+        "deprecated": false,
+        "description": "Документация [DeleteNotification](https://green-api.com/telegram/docs/api/receiving/technology-http-api/DeleteNotification/)",
+        "tags": ["Получение/Получение уведомлений"],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "idInstance",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "apiTokenInstance",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "receiptId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "result": {
+                      "type": "boolean"
+                    },
+                    "reason": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["result", "reason"]
+                },
+                "example": {
+                  "result": true,
+                  "reason": ""
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "operationId": "deleteNotification"
+      }
+    },
+    "/waInstance{idInstance}/getSettings/{apiTokenInstance}": {
+      "get": {
+        "summary": "Получить настройки инстанса",
+        "deprecated": false,
+        "description": "Документация [GetSettings](https://green-api.com/telegram/docs/api/account/GetSettings/)",
+        "tags": ["Аккаунт"],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "idInstance",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "apiTokenInstance",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "wid": {
+                      "type": "string"
+                    },
+                    "typeInstance": {
+                      "type": "string"
+                    },
+                    "webhookUrl": {
+                      "type": "string"
+                    },
+                    "webhookUrlToken": {
+                      "type": "string"
+                    },
+                    "delaySendMessagesMilliseconds": {
+                      "type": "integer"
+                    },
+                    "markIncomingMessagesReaded": {
+                      "type": "string"
+                    },
+                    "markIncomingMessagesReadedOnReply": {
+                      "type": "string"
+                    },
+                    "outgoingWebhook": {
+                      "type": "string"
+                    },
+                    "outgoingMessageWebhook": {
+                      "type": "string"
+                    },
+                    "outgoingAPIMessageWebhook": {
+                      "type": "string"
+                    },
+                    "incomingWebhook": {
+                      "type": "string"
+                    },
+                    "stateWebhook": {
+                      "type": "string"
+                    },
+                    "keepOnlineStatus": {
+                      "type": "string"
+                    },
+                    "editedMessageWebhook": {
+                      "type": "string"
+                    },
+                    "deletedMessageWebhook": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "wid",
+                    "typeInstance",
+                    "webhookUrl",
+                    "webhookUrlToken",
+                    "delaySendMessagesMilliseconds",
+                    "markIncomingMessagesReaded",
+                    "markIncomingMessagesReadedOnReply",
+                    "outgoingWebhook",
+                    "outgoingMessageWebhook",
+                    "outgoingAPIMessageWebhook",
+                    "incomingWebhook",
+                    "stateWebhook",
+                    "keepOnlineStatus",
+                    "editedMessageWebhook",
+                    "deletedMessageWebhook"
+                  ]
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [],
+        "operationId": "getSettings"
+      }
+    },
+    "/waInstance{idInstance}/sendFileByUrl/{apiTokenInstance}": {
+      "post": {
+        "summary": "Отправить видео, аудио, изображение, документ по URL",
+        "deprecated": false,
+        "description": "Документация [SendFileByUrl](https://green-api.com/telegram/docs/api/sending/SendFileByUrl)",
+        "tags": ["Отправка"],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "idInstance",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "apiTokenInstance",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "chatId": {
+                    "type": "string"
+                  },
+                  "urlFile": {
+                    "type": "string"
+                  },
+                  "fileName": {
+                    "type": "string"
+                  },
+                  "caption": {
+                    "type": "string"
+                  },
+                  "typingTime": {
+                    "type": "number",
+                    "maximum": 20000
+                  },
+                  "typingType": {
+                    "type": "string",
+                    "examples": [
+                      "text",
+                      "record_voice_note",
+                      "upload_voice_note",
+                      "record_video_note",
+                      "upload_video_note",
+                      "record_video",
+                      "upload_video",
+                      "upload_photo",
+                      "upload_document",
+                      "choose_sticker",
+                      "choose_location",
+                      "choose_contact"
+                    ]
+                  },
+                  "quotedMessageId": {
+                    "type": "string"
+                  }
+                },
+                "required": ["chatId", "urlFile", "fileName"]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "idMessage": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["idMessage"]
+                }
+              }
+            },
+            "headers": {}
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "integer"
+                    },
+                    "timestamp": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["statusCode", "timestamp", "path", "message"]
+                }
+              }
+            },
+            "headers": {}
+          }
+        },
+        "security": [],
+        "operationId": "sendFileByUrl"
+      }
+    }
+  }
+}

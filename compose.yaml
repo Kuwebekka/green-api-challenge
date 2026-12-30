@@ -1,0 +1,9 @@
+services:
+  web:
+    build:
+      context: .
+    ports:
+      - "${HOST_IP:-127.0.0.1}:${PORT:-8080}:8080"
+    environment:
+      GREEN_API_TARGET: ${GREEN_API_TARGET:-https://api.green-api.com}
+    restart: unless-stopped
